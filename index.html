@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>科學 × 生物 NBA Jam | 90秒 2v2 極速答題爆樽</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261213auth2" />
+</head>
+<body>
+  <div class="arcade-bg"></div>
+
+  <!-- ================= LOBBY / ROSTER SELECT SCREEN ================= -->
+  <main id="lobbyScreen" class="screen active">
+    <header class="lobby-header">
+      <div class="brand-lockup">
+        <div class="brand-badge">2026-27 NBA SEASON • BIO × SCIENCE</div>
+        <h1 class="arcade-title">
+          <span class="title-top" data-i18n="titleTop">科學・生物</span>
+          <span class="title-main">NBA JAM</span>
+        </h1>
+        <p class="subtitle" data-i18n="subtitle">90 秒 2v2 極速答題爆樽 • 連答 3 題 ON FIRE 震碎籃板！</p>
+      </div>
+
+      <div class="header-controls">
+        <span id="cloudBadge" class="cloud-badge">📦 DEMO</span>
+        <span id="userPill" class="user-pill hidden">🎓 未登入</span>
+        <button id="openLeaderboardBtn" class="pill-btn">🏆 <span data-i18n="leaderboardBtn">排行榜</span></button>
+        <button id="logoutBtn" class="pill-btn hidden" title="Switch Account">🚪 <span data-i18n="logout">登出</span></button>
+        <button id="langToggleBtn" class="pill-btn" title="Switch Language">🌐 繁中 / EN</button>
+        <button id="soundToggleLobby" class="pill-btn">🔊 音效開</button>
+      </div>
+    </header>
+
+    <div class="lobby-grid">
+      <!-- Left Column: Mode, Subject (Bio/Sci Only), Chapter & GAS Sync -->
+      <section class="arcade-panel">
+        <div class="panel-heading">
+          <span class="step-num">01</span>
+          <h2 data-i18n="chooseMode">選擇對戰模式</h2>
+        </div>
+        <div class="mode-toggle" id="modeToggle">
+          <button class="mode-card active" data-mode="1p">
+            <span class="mode-icon">🕹️</span>
+            <div>
+              <strong data-i18n="mode1pTitle">1P 單人爆樽賽</strong>
+              <small data-i18n="mode1pDesc">挑戰 2v2 電腦魔王 • 鍵盤 1-4 / 點擊</small>
+            </div>
+          </button>
+          <button class="mode-card" data-mode="2p">
+            <span class="mode-icon">⚔️</span>
+            <div>
+              <strong data-i18n="mode2pTitle">2P 課堂同屏搶答</strong>
+              <small data-i18n="mode2pDesc">P1 (QWER) vs P2 (UIOP) • 搶波快攻爆樽！</small>
+            </div>
+          </button>
+        </div>
+
+        <div class="panel-heading" style="margin-top: 16px;">
+          <span class="step-num">02</span>
+          <h2 data-i18n="chooseSubject">選擇學科（生物 / 科學）</h2>
+        </div>
+        <div id="subjectGrid" class="subject-grid two-col"></div>
+
+        <!-- Chapter Selector (Populated from GAS or Built-in Bank) -->
+        <div class="chapter-bar">
+          <label class="chapter-label" for="chapterSelect">📚 <span data-i18n="selectChapter">選擇課題／單元</span></label>
+          <select id="chapterSelect" class="chapter-select"></select>
+        </div>
+
+        <!-- Google Apps Script (GAS) Unified Cloud Connection -->
+        <div class="gas-box">
+          <div class="gas-header">
+            <span class="gas-title">☁️ <span data-i18n="gasTitle">GAS 單一雙科雲端連線（題庫＋登入＋排行榜）</span></span>
+            <button id="toggleGasBtn" class="gas-mini-btn" data-i18n="gasConfig">設定網址</button>
+          </div>
+          <div id="gasStatusLine" class="gas-status">📦 目前使用內置示範題庫（貼上 1 條 GAS Web App 網址即啟用 CLOUD LIVE）</div>
+          <div id="gasConfigForm" class="gas-form hidden">
+            <div class="gas-field">
+              <label for="gasUrlInput">☁️ GAS Web App URL（1 條網址共用生物＋科學 12 分頁）</label>
+              <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+            </div>
+            <div class="gas-actions">
+              <button id="syncGasBtn" class="gas-sync-btn">🔄 <span data-i18n="syncGas">儲存並同步雲端</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: All 30 NBA Teams Selector + Representative Duo Spotlight -->
+      <section class="arcade-panel team-panel">
+        <div class="panel-heading">
+          <span class="step-num">03</span>
+          <h2 data-i18n="draftSquad">選擇 NBA 球隊（全聯盟 30 隊）</h2>
+          <div class="conf-tabs" id="confTabs">
+            <button type="button" class="conf-tab active" data-conf="ALL">ALL 30</button>
+            <button type="button" class="conf-tab" data-conf="WEST">WEST 15</button>
+            <button type="button" class="conf-tab" data-conf="EAST">EAST 15</button>
+          </div>
+        </div>
+
+        <!-- Era Switch: 2026-27 Active Stars vs All-Time Classic Legends -->
+        <div class="era-switch-row" id="eraSwitch">
+          <button type="button" class="era-btn active" data-era="active">🏀 <span data-i18n="eraActive">2026–27 現役 30 隊</span></button>
+          <button type="button" class="era-btn" data-era="legends">👑 <span data-i18n="eraLegends">隊史經典名宿 30 隊</span></button>
+        </div>
+
+        <!-- Active Selector Slot (1P: Home vs Random Rival | 2P: P1 vs P2) -->
+        <div class="slot-switch-row">
+          <button type="button" class="slot-btn active" id="slotHomeBtn">🔵 <span data-i18n="pickHome">揀選我方球隊</span>: <strong id="slotHomeTag">LAL 湖人</strong></button>
+          <button type="button" class="slot-btn" id="slotAwayBtn">🔴 <span data-i18n="pickAway">對手球隊</span>: <strong id="slotAwayTag">BOS 塞爾特人</strong></button>
+          <button type="button" class="gas-mini-btn" id="randomMatchupBtn" title="Randomize Teams">🎲 隨機</button>
+        </div>
+
+        <!-- 30 NBA Teams Compact Logo Grid -->
+        <div class="perk-legend" id="perkLegend">
+          <span>🔥 2連擊著火</span>
+          <span>🎯 秒答三分+1</span>
+          <span>💥 著火爆樽+2</span>
+          <span>⚡ 最後20s+2</span>
+          <span>🛡️ 封波+3</span>
+          <span>⏱️ 計時+2s</span>
+        </div>
+        <div id="teamGrid" class="team-grid"></div>
+
+        <!-- Selected Team Representative 2-Star Spotlight (Official Transparent PNG Heads!) -->
+        <div id="teamSpotlight" class="team-spotlight"></div>
+        <input type="file" id="playerPhotoInput" accept="image/*" hidden />
+
+        <div class="tipoff-footer">
+          <div class="match-preview" id="matchPreview"></div>
+          <button id="startMatchBtn" class="tipoff-btn">
+            <span>🔥</span>
+            <span data-i18n="tipOff">TIP-OFF! 立即開波！</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ================= LIVE GAME ARENA SCREEN ================= -->
+  <section id="gameScreen" class="screen">
+    <header class="scoreboard">
+      <div class="team-score home">
+        <div class="team-meta">
+          <span class="team-tag" id="homeTeamLabel">YOUR SQUAD</span>
+          <div class="fire-dots" id="homeFireDots">
+            <span class="fdot"></span><span class="fdot"></span><span class="fdot"></span>
+          </div>
+        </div>
+        <div class="led-score" id="homeScore">00</div>
+      </div>
+
+      <div class="clock-center">
+        <div class="clock-meta">
+          <span id="subjectPill" class="subject-pill">🧬 生物</span>
+          <span id="clutchBadge" class="clutch-badge hidden">⚡ CLUTCH TIME</span>
+        </div>
+        <div class="led-clock" id="gameClock">90.0</div>
+        <div class="scoreboard-actions">
+          <button id="soundToggleGame" class="mini-btn" title="Mute/Unmute">🔊</button>
+          <button id="exitGameBtn" class="mini-btn" title="Exit to Lobby">✖</button>
+        </div>
+      </div>
+
+      <div class="team-score away">
+        <div class="led-score" id="awayScore">00</div>
+        <div class="team-meta right">
+          <span class="team-tag" id="awayTeamLabel">CPU BOSSES</span>
+          <div class="fire-dots" id="awayFireDots">
+            <span class="fdot"></span><span class="fdot"></span><span class="fdot"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live 2.5D Arcade Basketball Court Canvas -->
+    <div class="court-wrapper" id="courtWrapper">
+      <canvas id="courtCanvas"></canvas>
+      <!-- Live Active Team Perk Badge -->
+      <div id="livePerkBadge" class="live-perk-badge">
+        <span class="perk-icon" id="livePerkIcon">⚡</span>
+        <span class="perk-text" id="livePerkText">球隊特技</span>
+        <span class="perk-state" id="livePerkState">READY</span>
+      </div>
+      <!-- Dynamic Arcade Callout Overlay -->
+      <div id="calloutBanner" class="callout-banner hidden">BOOMSHAKALAKA!!</div>
+      <div id="comboToast" class="combo-toast hidden">🔥 ON FIRE x2</div>
+    </div>
+
+    <!-- Bottom Quiz Control Deck -->
+    <div class="quiz-deck" id="quizDeck">
+      <div class="deck-top">
+        <div class="phase-pill offense" id="phasePill">🏀 進攻回合 OFFENSE • 答得越快越易爆樽！</div>
+        <div class="shot-clock-wrap">
+          <span class="shot-label" data-i18n="shotClock">出手計時</span>
+          <div class="shot-bar-track">
+            <div class="shot-bar-fill" id="shotBarFill"></div>
+          </div>
+        </div>
+        <button id="riskBoostBtn" class="risk-btn" title="Double points if right, instant turnover if wrong">
+          🔥 <span data-i18n="alleyOopRisk">空中接力 x2</span>
+        </button>
+      </div>
+
+      <div class="question-box" id="questionText">Loading question...</div>
+
+      <div class="answers-grid-1p" id="answers1P"></div>
+
+      <div class="answers-grid-2p hidden" id="answers2P">
+        <div class="p2-col p1-side">
+          <div class="p2-col-header">🔵 P1 SQUAD <span class="key-hint">Keys: Q W E R</span></div>
+          <div class="p2-btns" id="p1Btns"></div>
+        </div>
+        <div class="p2-col p2-side">
+          <div class="p2-col-header">🔴 P2 SQUAD <span class="key-hint">Keys: U I O P</span></div>
+          <div class="p2-btns" id="p2Btns"></div>
+        </div>
+      </div>
+
+      <div class="feedback-strip" id="feedbackStrip"></div>
+    </div>
+  </section>
+
+  <!-- ================= POST-GAME BOX SCORE & FILM ROOM ================= -->
+  <div id="resultModal" class="modal-overlay hidden">
+    <div class="result-card">
+      <div class="result-hero" id="resultHero">
+        <div class="result-badge" id="resultBadge">🏆 VICTORY!</div>
+        <div class="final-score-row">
+          <div class="final-side home">
+            <span id="resHomeName">HOME</span>
+            <strong id="resHomeScore">42</strong>
+          </div>
+          <div class="final-vs">FINAL</div>
+          <div class="final-side away">
+            <span id="resAwayName">AWAY</span>
+            <strong id="resAwayScore">28</strong>
+          </div>
+        </div>
+        <div class="grade-pill" id="gradePill">MVP GRADE: S</div>
+        <div id="uploadStatusBanner" class="upload-status-banner hidden"></div>
+      </div>
+
+      <div class="boxscore-grid" id="boxScoreGrid"></div>
+
+      <div class="film-room">
+        <div class="film-header">
+          <h3>📹 <span data-i18n="filmRoom">賽後錄影檢討 (Film Room 錯題重溫)</span></h3>
+          <span id="filmCount" class="film-count">0 題失誤</span>
+        </div>
+        <div id="filmList" class="film-list"></div>
+      </div>
+
+      <div class="result-actions">
+        <button id="mistakeDrillBtn" class="drill-btn hidden">🎯 <span data-i18n="mistakeDrill">錯題特訓（重打失誤題）</span></button>
+        <button id="viewResultLbBtn" class="pill-btn large">🏆 <span data-i18n="leaderboardBtn">排行榜</span></button>
+        <button id="rematchBtn" class="tipoff-btn small">🔥 <span data-i18n="rematch">再戰一場 REMATCH</span></button>
+        <button id="backLobbyBtn" class="pill-btn large" data-i18n="backLobby">返回選單 / 轉學科</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SCHOOL LOGIN / DEMO GATE MODAL ================= -->
+  <div id="loginModal" class="modal-overlay hidden">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-badge">2026-27 NBA JAM • SCHOOL EDITION</div>
+        <h2>🏀 科學 × 生物 NBA Jam 登入</h2>
+        <p class="auth-sub">請使用校內電郵登入計分上榜，或輸入 Demo 密碼試玩</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-tab="school">🎓 校內電郵登入</button>
+        <button type="button" class="auth-tab" data-auth-tab="demo">🎮 Demo 試玩</button>
+      </div>
+
+      <!-- School Email Login Pane -->
+      <div id="authSchoolPane" class="auth-pane">
+        <label class="auth-label" for="loginEmailInput">校內電郵（可直接輸入前半段，自動補齊 @lstyoungkhl.edu.hk）</label>
+        <input id="loginEmailInput" type="text" autocomplete="username" placeholder="例如：s25001 或 s25001@lstyoungkhl.edu.hk" />
+        <button id="schoolLoginBtn" class="tipoff-btn full">🔐 驗證並進入球場</button>
+        <div class="auth-helper-row">
+          <button type="button" id="authToggleGasBtn" class="gas-mini-btn">⚙️ 設定 GAS 網址</button>
+          <span id="authGasMiniStatus" class="auth-mini-hint"></span>
+        </div>
+        <div id="authGasInline" class="gas-form hidden" style="margin-top:6px;">
+          <div class="gas-field">
+            <label for="authGasUrlInput">☁️ GAS Web App URL</label>
+            <input id="authGasUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+          <button type="button" id="authSaveGasBtn" class="gas-sync-btn">🔄 儲存並連線</button>
+        </div>
+      </div>
+
+      <!-- Demo Guest Login Pane -->
+      <div id="authDemoPane" class="auth-pane hidden">
+        <label class="auth-label" for="demoPwdInput">Demo 試玩密碼（不上正式排行榜，可自由試玩生物及科學）</label>
+        <input id="demoPwdInput" type="password" inputmode="numeric" placeholder="輸入試玩密碼" />
+        <button id="demoLoginBtn" class="tipoff-btn full">🎮 進入 Demo 試玩模式</button>
+      </div>
+
+      <div id="authErrorMsg" class="auth-msg hidden"></div>
+    </div>
+  </div>
+
+  <!-- ================= CLOUD LEADERBOARD MODAL ================= -->
+  <div id="leaderboardModal" class="modal-overlay hidden">
+    <div class="lb-card">
+      <div class="lb-top-bar">
+        <div>
+          <h2>🏆 雲端排行榜 TOP 10</h2>
+          <span id="lbCloudMeta" class="lb-meta">CLOUD LIVE</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button id="refreshLbBtn" class="gas-mini-btn">🔄 刷新</button>
+          <button id="closeLbBtn" class="pill-btn">✖ 關閉</button>
+        </div>
+      </div>
+
+      <div class="lb-controls">
+        <div class="lb-subj-tabs" id="lbSubjTabs">
+          <button type="button" class="lb-tab active" data-lb-subj="bio">🧬 生物榜</button>
+          <button type="button" class="lb-tab" data-lb-subj="sci">⚡ 科學榜</button>
+        </div>
+        <select id="lbChapterFilter" class="chapter-select">
+          <option value="__overall__">🏆 總榜 Top 10</option>
+        </select>
+      </div>
+
+      <div id="lbList" class="lb-list"></div>
+    </div>
+  </div>
+
+  <!-- Hidden YouTube IFrame BGM Player (Lobby: EgLIoOojHkc | In-Game: slOWH05fEHk) -->
+  <div id="ytBgmHost" style="position:fixed;left:-9999px;top:-9999px;width:240px;height:135px;opacity:0.01;pointer-events:none;z-index:-1;">
+    <div id="ytBgmPlayer"></div>
+  </div>
+
+  <script src="questions.js?v=20261213auth2"></script>
+  <script src="audio.js?v=20261213auth2"></script>
+  <script src="game.js?v=20261213auth2"></script>
+</body>
+</html>
