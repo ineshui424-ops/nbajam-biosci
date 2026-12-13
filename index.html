@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>科學 × 生物 NBA Jam | 90秒 2v2 極速答題爆樽</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -49,9 +49,14 @@ html, body {
     linear-gradient(180deg, #070b18 0%, #0d142b 100%);
 }
 
+button, select, input {
+  touch-action: manipulation;
+}
+
 .screen {
   display: none;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 .screen.active {
   display: flex;
@@ -65,8 +70,8 @@ html, body {
 #lobbyScreen {
   max-width: 1220px;
   margin: 0 auto;
-  padding: 18px 20px 28px;
-  gap: 18px;
+  padding: max(16px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  gap: 16px;
 }
 
 .lobby-header {
@@ -574,50 +579,31 @@ html, body {
   margin-bottom: 7px;
 }
 
+.team-tile-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  min-height: 15px;
+  margin-bottom: 1px;
+}
+
 .team-perk-dot {
-  position: absolute;
-  top: 3px;
-  left: 4px;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1;
-  opacity: 0.9;
+  opacity: 0.95;
+  flex-shrink: 0;
 }
 
 .team-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 7px;
-  max-height: 245px;
+  max-height: 255px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   padding: 2px 4px 2px 2px;
-}
-@media (max-width: 640px) {
-  .perk-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 10px;
-  font-size: 10.5px;
-  font-weight: 700;
-  color: #cbd5e1;
-  background: rgba(2, 6, 23, 0.55);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: 8px;
-  padding: 5px 9px;
-  margin-bottom: 7px;
-}
-
-.team-perk-dot {
-  position: absolute;
-  top: 3px;
-  left: 4px;
-  font-size: 10px;
-  line-height: 1;
-  opacity: 0.9;
-}
-
-.team-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
 }
 
 .team-tile {
@@ -625,9 +611,9 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 3px;
-  padding: 7px 4px;
+  padding: 5px 5px 7px;
   border-radius: 10px;
   background: rgba(15, 23, 42, 0.88);
   border: 1.8px solid rgba(148, 163, 184, 0.2);
@@ -650,13 +636,12 @@ html, body {
   box-shadow: 0 0 14px rgba(251, 113, 133, 0.4);
 }
 .team-tile-badge {
-  position: absolute;
-  top: 3px;
-  right: 3px;
   font-size: 9px;
   font-weight: 900;
   padding: 1px 4px;
   border-radius: 4px;
+  line-height: 1.15;
+  flex-shrink: 0;
 }
 .team-tile-badge.home { background: var(--neon-cyan); color: #020617; }
 .team-tile-badge.away { background: #fb7185; color: #020617; }
@@ -722,13 +707,14 @@ html, body {
   display: flex;
   align-items: center;
   gap: 9px;
-  padding: 6px 8px;
+  padding: 7px 9px;
   border-radius: 10px;
   background: rgba(2, 6, 23, 0.65);
   border: 1px solid rgba(148, 163, 184, 0.22);
+  min-width: 0;
 }
 .spot-head-wrap {
-  width: 58px;
+  width: 54px;
   height: 46px;
   display: flex;
   align-items: flex-end;
@@ -737,8 +723,8 @@ html, body {
   flex-shrink: 0;
 }
 .spot-head-wrap img {
-  width: 64px;
-  height: 48px;
+  width: 60px;
+  height: 46px;
   object-fit: cover;
   object-position: center top;
   filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6));
@@ -751,21 +737,37 @@ html, body {
   object-position: center 20%;
   border: 1.5px solid rgba(255, 208, 0, 0.5);
 }
+.spot-star-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
 .spot-star-name {
   font-size: 13px;
   font-weight: 900;
+  line-height: 1.22;
+  word-break: break-word;
+}
+.spot-star-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 .spot-star-num {
   font-family: var(--font-arcade);
   font-size: 11px;
   color: var(--neon-gold);
+  white-space: nowrap;
 }
 .photo-btn-group {
-  position: absolute;
-  top: 5px;
-  right: 5px;
   display: flex;
+  align-items: center;
   gap: 4px;
+  flex-shrink: 0;
 }
 .photo-upload-chip {
   background: rgba(15, 23, 42, 0.88);
@@ -847,9 +849,11 @@ html, body {
 /* ================= LIVE GAME ARENA SCREEN ================= */
 #gameScreen {
   height: 100vh;
+  height: 100dvh;
   max-height: 100vh;
+  max-height: 100dvh;
   overflow: hidden;
-  padding: 8px 12px 10px;
+  padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   gap: 8px;
   max-width: 1180px;
   width: 100%;
@@ -1129,6 +1133,13 @@ html, body {
 .quiz-deck.defense-mode {
   border-color: rgba(255, 42, 75, 0.7);
   box-shadow: 0 0 24px rgba(255, 42, 75, 0.28);
+}
+.quiz-deck.paused-hide #questionText,
+.quiz-deck.paused-hide #answers1P,
+.quiz-deck.paused-hide #answers2P,
+.quiz-deck.paused-hide #feedbackStrip {
+  visibility: hidden !important;
+  opacity: 0 !important;
 }
 
 .deck-top {
@@ -1698,6 +1709,483 @@ html, body {
   font-weight: 700;
 }
 
+/* ================= PAUSE MODAL ================= */
+.pause-overlay {
+  background: rgba(5, 8, 22, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.pause-card {
+  width: 100%;
+  max-width: 400px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #111c38, #080d1e);
+  border: 2px solid var(--neon-gold);
+  border-radius: 20px;
+  padding: 24px 22px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 32px rgba(255, 208, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pause-badge {
+  display: inline-block;
+  margin: 0 auto;
+  font-family: var(--font-arcade);
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 208, 0, 0.18);
+  border: 1px solid var(--neon-gold);
+  color: var(--neon-gold);
+}
+.pause-card h2 {
+  font-size: 24px;
+  font-weight: 900;
+}
+.pause-sub {
+  font-size: 13px;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+.pause-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 6px;
+}
+.pause-actions .pill-btn.large {
+  width: 100%;
+}
+
+/* ================= IPAD & IPHONE RESPONSIVE ADAPTATION ================= */
+.auth-card, .lb-card, .result-card {
+  max-height: 90dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* iPad Landscape & Medium Tablets (769px - 1080px) */
+@media (max-width: 1080px) {
+  #lobbyScreen {
+    padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    gap: 14px;
+  }
+  .arcade-panel {
+    padding: 14px;
+  }
+  .team-grid {
+    grid-template-columns: repeat(5, 1fr);
+    max-height: 235px;
+  }
+  .mini-btn {
+    padding: 5px 10px;
+    font-size: 13px;
+  }
+  .ans-btn {
+    min-height: 46px;
+  }
+}
+
+/* iPad Portrait (641px - 920px) */
+@media (max-width: 920px) {
+  .lobby-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .team-grid {
+    grid-template-columns: repeat(6, 1fr);
+    max-height: 260px;
+  }
+  .court-wrapper {
+    flex: 0.95;
+    min-height: 190px;
+  }
+  .quiz-deck {
+    flex: 1.05;
+  }
+}
+
+/* iPhone & Narrow Mobile (<= 640px) */
+@media (max-width: 640px) {
+  /* Prevent iOS Safari auto-zoom on form controls */
+  input, select, textarea,
+  .auth-pane input, .gas-field input, .chapter-select {
+    font-size: 16px !important;
+  }
+
+  #lobbyScreen {
+    padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    gap: 12px;
+  }
+  .lobby-header {
+    gap: 8px;
+  }
+  .brand-badge {
+    font-size: 9.5px;
+    letter-spacing: 1.2px;
+    padding: 3px 8px;
+  }
+  .title-top {
+    font-size: 24px;
+  }
+  .title-main {
+    font-size: 30px;
+    letter-spacing: 1px;
+  }
+  .subtitle {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .header-controls {
+    width: 100%;
+    gap: 6px;
+  }
+  .pill-btn {
+    padding: 7px 10px;
+    font-size: 12px;
+    min-height: 36px;
+  }
+  .user-pill, .cloud-badge {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+
+  .arcade-panel {
+    padding: 12px;
+    border-radius: 14px;
+  }
+  .panel-heading {
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    margin-bottom: 10px;
+  }
+  .panel-heading h2 {
+    font-size: 15px;
+  }
+  .conf-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-left: 0;
+  }
+  .conf-tab {
+    padding: 6px 4px;
+    text-align: center;
+  }
+
+  .mode-toggle {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .mode-card {
+    padding: 10px 12px;
+  }
+  .subject-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .subject-card {
+    padding: 11px 12px;
+  }
+  .chapter-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .era-switch-row {
+    gap: 6px;
+  }
+  .era-btn {
+    font-size: 12px;
+    padding: 8px 6px;
+  }
+  .slot-switch-row {
+    gap: 6px;
+  }
+  .slot-btn {
+    min-width: 0;
+    flex: 1 1 44%;
+    font-size: 11.5px;
+    padding: 7px 8px;
+  }
+  .perk-legend {
+    font-size: 10px;
+    gap: 4px 8px;
+    padding: 5px 7px;
+  }
+  .team-grid {
+    grid-template-columns: repeat(3, 1fr);
+    max-height: 225px;
+    gap: 6px;
+  }
+  .team-tile img {
+    width: 30px;
+    height: 30px;
+  }
+  .spot-stars {
+    grid-template-columns: 1fr;
+  }
+  .spot-title {
+    font-size: 13.5px;
+  }
+  .spot-perk {
+    font-size: 11px;
+  }
+  .tipoff-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .match-preview {
+    text-align: center;
+    font-size: 11.5px;
+  }
+  .tipoff-btn {
+    width: 100%;
+    padding: 13px 16px;
+    font-size: 16px;
+  }
+
+  /* Live Game Screen on iPhone */
+  #gameScreen {
+    padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+    gap: 6px;
+  }
+  .scoreboard {
+    padding: 5px 8px;
+    border-radius: 12px;
+    gap: 4px;
+  }
+  .team-score {
+    gap: 6px;
+    min-width: 0;
+  }
+  .team-meta {
+    min-width: 0;
+  }
+  .team-tag {
+    font-size: 10px;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 72px;
+  }
+  .fdot {
+    width: 8px;
+    height: 8px;
+  }
+  .led-score {
+    font-size: 22px;
+    min-width: 44px;
+    padding: 3px 5px;
+  }
+  .clock-center {
+    padding: 0 4px;
+    gap: 2px;
+  }
+  .subject-pill {
+    font-size: 9.5px;
+    padding: 1px 6px;
+  }
+  .clutch-badge {
+    font-size: 8.5px;
+    padding: 1px 5px;
+  }
+  .led-clock {
+    font-size: 22px;
+  }
+  .scoreboard-actions {
+    gap: 4px;
+  }
+  .mini-btn {
+    font-size: 12px;
+    padding: 4px 8px;
+    min-width: 30px;
+    min-height: 28px;
+  }
+
+  .court-wrapper {
+    flex: 0 0 27dvh;
+    min-height: 145px;
+    max-height: 230px;
+    border-radius: 12px;
+  }
+  .live-perk-badge {
+    bottom: 5px;
+    left: 6px;
+    right: 6px;
+    max-width: calc(100% - 12px);
+    padding: 3px 8px;
+    font-size: 10px;
+    gap: 4px;
+  }
+  .live-perk-badge .perk-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .callout-banner {
+    font-size: 24px;
+    top: 12%;
+  }
+  .combo-toast {
+    top: 6px;
+    right: 6px;
+    font-size: 10.5px;
+    padding: 3px 8px;
+  }
+
+  .quiz-deck {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 8px 9px;
+    border-radius: 12px;
+    gap: 6px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .deck-top {
+    gap: 6px;
+  }
+  .phase-pill {
+    font-size: 10.5px;
+    padding: 3px 8px;
+    width: 100%;
+    text-align: center;
+  }
+  .shot-clock-wrap {
+    min-width: 110px;
+  }
+  .risk-btn {
+    font-size: 11px;
+    padding: 5px 9px;
+  }
+  .question-box {
+    font-size: 14.5px;
+    line-height: 1.32;
+    padding: 7px 10px;
+    max-height: 82px;
+    overflow-y: auto;
+    flex-shrink: 0;
+  }
+  .answers-grid-1p {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    flex: 1 0 auto;
+  }
+  .ans-btn {
+    padding: 9px 11px;
+    font-size: 14px;
+    min-height: 44px;
+    border-radius: 10px;
+    gap: 8px;
+  }
+  .ans-key {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+
+  /* 2P mode stacked cleanly on narrow phones */
+  .answers-grid-2p {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .p2-col {
+    padding: 5px 6px;
+    gap: 4px;
+  }
+  .p2-btns .ans-btn {
+    padding: 7px 7px;
+    font-size: 12px;
+    min-height: 38px;
+  }
+  .feedback-strip {
+    font-size: 11px;
+    min-height: 17px;
+    flex-shrink: 0;
+  }
+
+  /* Modals on iPhone */
+  .modal-overlay {
+    padding: 10px;
+  }
+  .auth-card, .lb-card, .result-card, .pause-card {
+    padding: 16px 14px;
+    border-radius: 16px;
+  }
+  .result-badge {
+    font-size: 22px;
+  }
+  .final-side strong {
+    font-size: 36px;
+  }
+  .boxscore-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .lb-row {
+    grid-template-columns: 30px 1fr auto auto;
+    gap: 6px;
+    padding: 8px 9px;
+  }
+  .lb-score {
+    font-size: 17px;
+    min-width: 40px;
+  }
+}
+
+/* Short Landscape Mobile (e.g. iPhone rotated horizontally) */
+@media (max-height: 500px) and (orientation: landscape) {
+  #gameScreen {
+    gap: 4px;
+    padding: 4px max(10px, env(safe-area-inset-right)) 4px max(10px, env(safe-area-inset-left));
+  }
+  .scoreboard {
+    padding: 3px 10px;
+  }
+  .led-score, .led-clock {
+    font-size: 20px;
+  }
+  .court-wrapper {
+    flex: 0 0 34dvh;
+    min-height: 105px;
+    max-height: 160px;
+  }
+  .quiz-deck {
+    flex: 1;
+    padding: 6px 10px;
+    gap: 4px;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .question-box {
+    font-size: 13.5px;
+    padding: 5px 9px;
+    max-height: 54px;
+  }
+  .answers-grid-1p {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+  }
+  .ans-btn {
+    padding: 6px 9px;
+    font-size: 13px;
+    min-height: 36px;
+  }
+  .feedback-strip {
+    display: none;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1851,6 +2339,7 @@ html, body {
         </div>
         <div class="led-clock" id="gameClock">90.0</div>
         <div class="scoreboard-actions">
+          <button id="pauseGameBtn" class="mini-btn" title="Pause / Resume (Esc)">⏸️</button>
           <button id="soundToggleGame" class="mini-btn" title="Mute/Unmute">🔊</button>
           <button id="exitGameBtn" class="mini-btn" title="Exit to Lobby">✖</button>
         </div>
@@ -1988,12 +2477,26 @@ html, body {
 
       <!-- Demo Guest Login Pane -->
       <div id="authDemoPane" class="auth-pane hidden">
-        <label class="auth-label" for="demoPwdInput">Demo 試玩密碼（不上正式排行榜，可自由試玩生物及科學）</label>
-        <input id="demoPwdInput" type="password" inputmode="numeric" placeholder="輸入試玩密碼" />
+        <label class="auth-label" for="demoPwdInput">Demo 試玩密碼（不上正式排行榜，請向老師查詢試玩密碼）</label>
+        <input id="demoPwdInput" type="password" inputmode="numeric" placeholder="請輸入試玩密碼" />
         <button id="demoLoginBtn" class="tipoff-btn full">🎮 進入 Demo 試玩模式</button>
       </div>
 
       <div id="authErrorMsg" class="auth-msg hidden"></div>
+    </div>
+  </div>
+
+  <!-- ================= PAUSE OVERLAY MODAL ================= -->
+  <div id="pauseModal" class="modal-overlay pause-overlay hidden">
+    <div class="pause-card">
+      <div class="pause-badge">TIMEOUT • 暫停</div>
+      <h2 data-i18n="pauseTitle">⏸️ 比賽暫停</h2>
+      <p class="pause-sub" data-i18n="pauseSub">比賽計時、出手計時與配樂已凍結（題目已自動隱藏）</p>
+      <div class="pause-actions">
+        <button id="resumeGameBtn" class="tipoff-btn full">▶️ <span data-i18n="resumeBtn">繼續比賽 RESUME</span></button>
+        <button id="restartFromPauseBtn" class="pill-btn large">🔄 <span data-i18n="restartBtn">重新開波 RESTART</span></button>
+        <button id="exitFromPauseBtn" class="pill-btn large">🚪 <span data-i18n="backLobby">返回選單 / 轉球隊</span></button>
+      </div>
     </div>
   </div>
 
@@ -3582,7 +4085,11 @@ const I18N = {
     defensePill: '🛡️ 防守 DEFENSE • 極速答啱封殺對手 (BLOCK)！',
     versusPill: '⚔️ 2P 搶波大戰 • 搶先答啱即發動快攻爆樽！',
     noMisses: '🔥 零失誤完美演出！全場命中率 100%，你係真．學科 MVP！',
-    allChapters: '🔥 全部單元混合挑戰'
+    allChapters: '🔥 全部單元混合挑戰',
+    pauseTitle: '⏸️ 比賽暫停',
+    pauseSub: '比賽計時、出手計時與配樂已凍結（題目已自動隱藏）',
+    resumeBtn: '繼續比賽 RESUME',
+    restartBtn: '重新開波 RESTART'
   },
   en: {
     titleTop: 'BIO × SCI',
@@ -3617,7 +4124,11 @@ const I18N = {
     defensePill: '🛡️ DEFENSE • Answer fast to REJECT the opponent!',
     versusPill: '⚔️ 2P TIP-OFF BATTLE • First correct answer steals & dunks!',
     noMisses: '🔥 FLAWLESS GAME! 100% Accuracy — Certified Subject MVP!',
-    allChapters: '🔥 All Units Mixed'
+    allChapters: '🔥 All Units Mixed',
+    pauseTitle: '⏸️ GAME PAUSED',
+    pauseSub: 'Game clock, shot clock & music are frozen (Question hidden)',
+    resumeBtn: 'RESUME MATCH',
+    restartBtn: 'RESTART MATCH'
   }
 };
 
@@ -3683,6 +4194,12 @@ const state = {
 
   // Live match state
   running: false,
+  paused: false,
+  pauseStartedAt: 0,
+  nextTurnTimer: null,
+  pendingTurnAction: null,
+  pendingTurnRemaining: 0,
+  pendingTurnScheduledAt: 0,
   timeLeft: 90.0,
   clutchTriggered: false,
   phase: 'offense',
@@ -4007,7 +4524,7 @@ function updateAuthHeaderUI() {
   if (mini) {
     mini.textContent = isInsideGasWebApp()
       ? '☁️ 已內置連接 GAS 試算表'
-      : (state.gasUrl ? '☁️ 已設定 GAS 網址' : '⚠️ 未設定 GAS 網址（可用 Demo 2048 試玩）');
+      : (state.gasUrl ? '☁️ 已設定 GAS 網址' : '⚠️ 未設定 GAS 網址（可轉用 Demo 試玩）');
   }
 }
 
@@ -4031,7 +4548,7 @@ async function handleSchoolLogin() {
     return;
   }
   if (!isInsideGasWebApp() && !state.gasUrl) {
-    showAuthMessage('尚未設定 GAS 網址，無法驗證學生名單！請先按「⚙️ 設定 GAS 網址」，或轉用「🎮 Demo 試玩」（密碼 2048）。');
+    showAuthMessage('尚未設定 GAS 網址，無法驗證學生名單！請先按「⚙️ 設定 GAS 網址」，或轉用「🎮 Demo 試玩」。');
     return;
   }
 
@@ -4359,8 +4876,10 @@ function renderTeamGrid() {
     tile.title = state.lang === 'zh' ? t.perkZh : t.perkEn;
 
     tile.innerHTML = `
-      <span class="team-perk-dot">${pMeta.icon}</span>
-      ${badge}
+      <div class="team-tile-top">
+        <span class="team-perk-dot">${pMeta.icon}</span>
+        ${badge}
+      </div>
       <img src="${getTeamLogoUrl(t.teamId)}" alt="${t.id}" loading="lazy" />
       <span class="team-tile-code">${t.id}</span>
       <span class="team-tile-name">${state.lang === 'zh' ? t.nameZh : t.nameEn}</span>
@@ -4463,18 +4982,20 @@ function renderTeamSpotlight() {
         }
         return `
           <div class="spot-star-card">
-            <div class="photo-btn-group">
-              ${isCustom ? `<button type="button" class="photo-reset-chip" data-reset="${p.id}">↺ ${state.lang === 'zh' ? '還原' : 'Reset'}</button>` : ''}
-              <button type="button" class="photo-upload-chip" data-upload="${p.id}">📷 ${state.lang === 'zh' ? '換相' : 'Photo'}</button>
-            </div>
             <div class="spot-head-wrap">
               ${(!isCustom && p.headCrop)
                 ? `<canvas data-spot-canvas="${p.id}" data-sx="${p.headCrop.sx}" data-sy="${p.headCrop.sy}" data-sw="${p.headCrop.sw}" data-sh="${p.headCrop.sh}" width="46" height="46" style="border-radius:50%;border:1.5px solid rgba(255,208,0,0.55);"></canvas>`
                 : `<img data-spot-pid="${p.id}" referrerpolicy="no-referrer" class="${isBref ? 'bref-head' : ''}" src="${src}" alt="${p.nameEn}" />`}
             </div>
-            <div>
+            <div class="spot-star-info">
               <div class="spot-star-name">${state.lang === 'zh' ? p.nameZh : p.nameEn}</div>
-              <div class="spot-star-num">#${p.num} • ${team.id}</div>
+              <div class="spot-star-meta">
+                <span class="spot-star-num">#${p.num} • ${team.id}</span>
+                <div class="photo-btn-group">
+                  ${isCustom ? `<button type="button" class="photo-reset-chip" data-reset="${p.id}">↺ ${state.lang === 'zh' ? '還原' : 'Reset'}</button>` : ''}
+                  <button type="button" class="photo-upload-chip" data-upload="${p.id}">📷 ${state.lang === 'zh' ? '換相' : 'Photo'}</button>
+                </div>
+              </div>
             </div>
           </div>
         `;
@@ -4560,7 +5081,7 @@ function bindEvents() {
     const dict = I18N[state.lang];
     $('soundToggleLobby').textContent = on ? dict.soundOn : dict.soundOff;
     $('soundToggleGame').textContent = on ? '🔊' : '🔇';
-    if (on && state.running) audio.startBgm(state.clutchTriggered);
+    if (on && state.running && !state.paused) audio.startBgm(state.clutchTriggered);
   };
   $('soundToggleLobby').addEventListener('click', toggleSound);
   $('soundToggleGame').addEventListener('click', toggleSound);
@@ -4708,6 +5229,19 @@ function bindEvents() {
   });
 
   $('startMatchBtn').addEventListener('click', startMatch);
+  $('pauseGameBtn').addEventListener('click', togglePause);
+  $('resumeGameBtn').addEventListener('click', resumeMatch);
+  $('restartFromPauseBtn').addEventListener('click', () => {
+    audio.playClick();
+    $('pauseModal').classList.add('hidden');
+    $('quizDeck').classList.remove('paused-hide');
+    state.paused = false;
+    startMatch(state.drillMode);
+  });
+  $('exitFromPauseBtn').addEventListener('click', () => {
+    audio.playClick();
+    exitToLobby();
+  });
   $('exitGameBtn').addEventListener('click', exitToLobby);
   $('rematchBtn').addEventListener('click', () => {
     $('resultModal').classList.add('hidden');
@@ -4719,16 +5253,26 @@ function bindEvents() {
   });
 
   $('riskBoostBtn').addEventListener('click', () => {
-    if (!state.running || state.mode !== '1p' || state.phase !== 'offense') return;
+    if (!state.running || state.paused || state.mode !== '1p' || state.phase !== 'offense') return;
     audio.playClick();
     state.riskBoost = !state.riskBoost;
     $('riskBoostBtn').classList.toggle('active', state.riskBoost);
   });
 
   window.addEventListener('keydown', (e) => {
-    if (!state.running || state.locked) return;
+    if (!state.running) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      togglePause();
+      return;
+    }
+    if (state.paused || state.locked) return;
     const k = e.key.toLowerCase();
     if (state.mode === '1p') {
+      if (k === 'p') {
+        togglePause();
+        return;
+      }
       const idx = ['1', '2', '3', '4'].indexOf(k);
       if (idx !== -1) handle1PAnswer(idx);
       if (k === ' ') {
@@ -4828,7 +5372,12 @@ function startMatch(isDrillArg = false) {
 
   preloadMatchAssets();
 
+  clearTurnTransition();
   state.running = true;
+  state.paused = false;
+  $('pauseModal').classList.add('hidden');
+  $('quizDeck').classList.remove('paused-hide');
+  $('pauseGameBtn').textContent = '⏸️';
   state.timeLeft = 90.0;
   state.clutchTriggered = false;
   state.homeScore = 0;
@@ -4887,8 +5436,91 @@ function startMatch(isDrillArg = false) {
   loadNextTurn();
 }
 
+function clearTurnTransition() {
+  if (state.nextTurnTimer) {
+    clearTimeout(state.nextTurnTimer);
+    state.nextTurnTimer = null;
+  }
+  state.pendingTurnAction = null;
+  state.pendingTurnRemaining = 0;
+  state.pendingTurnScheduledAt = 0;
+}
+
+function scheduleTurnTransition(fn, delayMs) {
+  clearTurnTransition();
+  state.pendingTurnAction = fn;
+  state.pendingTurnRemaining = delayMs;
+  state.pendingTurnScheduledAt = performance.now();
+  state.nextTurnTimer = setTimeout(() => {
+    const action = state.pendingTurnAction;
+    clearTurnTransition();
+    if (state.running && !state.paused && typeof action === 'function') {
+      action();
+    }
+  }, delayMs);
+}
+
+function pauseMatch() {
+  if (!state.running || state.paused) return;
+  state.paused = true;
+  state.pauseStartedAt = performance.now();
+
+  if (state.nextTurnTimer && state.pendingTurnAction) {
+    clearTimeout(state.nextTurnTimer);
+    state.nextTurnTimer = null;
+    const elapsed = state.pauseStartedAt - state.pendingTurnScheduledAt;
+    state.pendingTurnRemaining = Math.max(80, state.pendingTurnRemaining - elapsed);
+  }
+
+  audio.stopBgm();
+  if (typeof window !== 'undefined' && window.speechSynthesis) {
+    try { window.speechSynthesis.cancel(); } catch (_) {}
+  }
+
+  $('quizDeck').classList.add('paused-hide');
+  $('pauseModal').classList.remove('hidden');
+  $('pauseGameBtn').textContent = '▶️';
+}
+
+function resumeMatch() {
+  if (!state.running || !state.paused) return;
+  audio.playClick();
+  const pausedDur = Math.max(0, performance.now() - state.pauseStartedAt);
+  state.questionStartTime += pausedDur;
+  if (state.p1StunUntil > 0) state.p1StunUntil += pausedDur;
+  if (state.p2StunUntil > 0) state.p2StunUntil += pausedDur;
+
+  state.paused = false;
+  anim.lastTs = performance.now();
+
+  $('pauseModal').classList.add('hidden');
+  $('quizDeck').classList.remove('paused-hide');
+  $('pauseGameBtn').textContent = '⏸️';
+
+  if (audio.enabled) {
+    audio.startBgm(state.clutchTriggered);
+  }
+
+  if (state.pendingTurnAction && state.pendingTurnRemaining > 0) {
+    const fn = state.pendingTurnAction;
+    const rem = state.pendingTurnRemaining;
+    scheduleTurnTransition(fn, rem);
+  }
+}
+
+function togglePause() {
+  if (!state.running) return;
+  if (state.paused) resumeMatch();
+  else pauseMatch();
+}
+
 function exitToLobby() {
+  clearTurnTransition();
   state.running = false;
+  state.paused = false;
+  $('pauseModal').classList.add('hidden');
+  $('quizDeck').classList.remove('paused-hide');
+  $('pauseGameBtn').textContent = '⏸️';
   audio.startLobbyBgm();
   $('gameScreen').classList.remove('active');
   $('lobbyScreen').classList.add('active');
@@ -5037,7 +5669,7 @@ function renderQuestionUI() {
 
 // ===================== ANSWER RESOLUTION (1P) =====================
 function handle1PAnswer(chosenIdx, timedOut = false) {
-  if (state.locked || !state.running) return;
+  if (state.locked || !state.running || state.paused) return;
   state.locked = true;
 
   const homeTeam = getTeam(state.homeTeamId);
@@ -5157,7 +5789,7 @@ function handle1PAnswer(chosenIdx, timedOut = false) {
       const nextPhase = state.possessionsSinceDef >= 3 ? 'defense' : 'offense';
       if (nextPhase === 'defense') state.possessionsSinceDef = 0;
 
-      setTimeout(() => {
+      scheduleTurnTransition(() => {
         state.phase = nextPhase;
         state.activeHomeIdx = 1 - state.activeHomeIdx; // Alternate star handling ball!
         state.riskBoost = false;
@@ -5172,7 +5804,7 @@ function handle1PAnswer(chosenIdx, timedOut = false) {
       showCallout(timedOut ? 'SHOT CLOCK VIOLATION!' : 'REJECTED!! 🚫');
       setFeedback(`❌ ${state.lang === 'zh' ? q.expZh : q.expEn}`);
 
-      setTimeout(() => {
+      scheduleTurnTransition(() => {
         state.phase = 'defense';
         state.possessionsSinceDef = 0;
         loadNextTurn();
@@ -5197,7 +5829,7 @@ function handle1PAnswer(chosenIdx, timedOut = false) {
       });
       showCallout(counterPts === 3 ? 'LOCKDOWN BLOCK! +3 🛡️' : 'HELP-SIDE REJECTION!! 🛡️');
       setFeedback(`🛡️ ${state.lang === 'zh' ? `${helpBlocker.nameZh} 協防封波反擊得分！` : `${helpBlocker.nameEn} HELP-SIDE BLOCK & OUTLET!`} ${state.lang === 'zh' ? q.expZh : q.expEn}`);
-      setTimeout(() => {
+      scheduleTurnTransition(() => {
         state.phase = 'offense';
         state.activeHomeIdx = 1 - state.activeHomeIdx;
         loadNextTurn();
@@ -5219,7 +5851,7 @@ function handle1PAnswer(chosenIdx, timedOut = false) {
       });
       showCallout(`${getTeam(state.awayTeamId).id} SCORES! 😈`);
       setFeedback(`❌ ${state.lang === 'zh' ? q.expZh : q.expEn}`);
-      setTimeout(() => {
+      scheduleTurnTransition(() => {
         state.phase = 'offense';
         loadNextTurn();
       }, 1050);
@@ -5229,7 +5861,7 @@ function handle1PAnswer(chosenIdx, timedOut = false) {
 
 // ===================== ANSWER RESOLUTION (2P VERSUS) =====================
 function handle2PAnswer(side, chosenIdx) {
-  if (state.locked || !state.running) return;
+  if (state.locked || !state.running || state.paused) return;
   const now = performance.now();
   if (side === 'home' && now < state.p1StunUntil) return;
   if (side === 'away' && now < state.p2StunUntil) return;
@@ -5289,7 +5921,7 @@ function handle2PAnswer(side, chosenIdx) {
 
     showCallout(onFire ? `BOOMSHAKALAKA!! 🔥` : (shatter2p ? `SHATTERS GLASS!! 💥` : dunkStyle2p.en));
     setFeedback(`✅ ${state.lang === 'zh' ? q.expZh : q.expEn}`);
-    setTimeout(() => {
+    scheduleTurnTransition(() => {
       if (side === 'home') state.activeHomeIdx = 1 - state.activeHomeIdx;
       else state.activeAwayIdx = 1 - state.activeAwayIdx;
       loadNextTurn();
@@ -5415,7 +6047,11 @@ function setFeedback(text) {
 
 // ===================== END GAME & BOX SCORE =====================
 function finishMatch() {
+  clearTurnTransition();
   state.running = false;
+  state.paused = false;
+  $('pauseModal').classList.add('hidden');
+  $('quizDeck').classList.remove('paused-hide');
   state.locked = true;
   audio.stopBgm();
   audio.playBuzzer();
@@ -5688,8 +6324,10 @@ function gameLoop(ts) {
   anim.lastTs = ts;
 
   if (state.running) {
-    updateTimers(dt);
-    updateCourtPhysics(dt);
+    if (!state.paused) {
+      updateTimers(dt);
+      updateCourtPhysics(dt);
+    }
     drawCourt();
   }
   requestAnimationFrame(gameLoop);
@@ -5726,7 +6364,7 @@ function updateTimers(dt) {
         state.locked = true;
         audio.playMiss();
         showCallout('SHOT CLOCK EXPIRED!');
-        setTimeout(() => loadNextTurn(), 650);
+        scheduleTurnTransition(() => loadNextTurn(), 650);
       }
     }
   }
