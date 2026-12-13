@@ -2539,7 +2539,7 @@ button, select, input {
 
 window.SNJ = window.SNJ || {};
 
-window.SNJ.DEFAULT_GAS_URL = '';
+window.SNJ.DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwq2ReGduCXfuWAIlfV3uKU-Xpc4k0nqtOqVT_OjLU_ZmM70VwrT9MkQ36DMc4E63E/exec';
 window.SNJ.SCHOOL_EMAIL_DOMAIN = '@lstyoungkhl.edu.hk';
 window.SNJ.LOCAL_DEMO_PASSWORD = '2048';
 
@@ -3349,21 +3349,46 @@ function runGasInternal(fnName, arg) {
   });
 }
 
+function canTryVercelProxy(cleanUrl) {
+  if (typeof window === 'undefined' || !window.location) return false;
+  const proto = window.location.protocol;
+  const host = window.location.hostname || '';
+  if (proto !== 'https:' && proto !== 'http:') return false;
+  if (host === '127.0.0.1' || host === 'localhost') return false;
+  return !cleanUrl || cleanUrl === window.SNJ.DEFAULT_GAS_URL;
+}
+
 async function gasGetHttp(gasUrl, params) {
-  const cleanUrl = String(gasUrl || '').trim();
+  const cleanUrl = String(gasUrl || window.SNJ.DEFAULT_GAS_URL || '').trim();
   if (!cleanUrl) throw new Error('未設定 GAS 網址');
-  const sep = cleanUrl.includes('?') ? '&' : '?';
   const qs = Object.entries({ ...params, t: Date.now() })
     .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`)
     .join('&');
-  const url = `${cleanUrl}${sep}${qs}`;
 
   let data = null;
-  try {
-    const res = await fetch(url, { mode: 'cors' });
-    if (res.ok) data = await res.json();
-  } catch (_) {}
 
+  // 1) If deployed on Vercel with /api/gas.js proxy, use same-origin proxy first (fastest & zero CORS)
+  if (canTryVercelProxy(cleanUrl)) {
+    try {
+      const proxyRes = await fetch(`/api/gas?${qs}`, { cache: 'no-store' });
+      if (proxyRes.ok) {
+        const json = await proxyRes.json();
+        if (json && json.status) data = json;
+      }
+    } catch (_) {}
+  }
+
+  // 2) Direct CORS fetch to GAS /exec
+  const sep = cleanUrl.includes('?') ? '&' : '?';
+  const url = `${cleanUrl}${sep}${qs}`;
+  if (!data) {
+    try {
+      const res = await fetch(url, { mode: 'cors', redirect: 'follow' });
+      if (res.ok) data = await res.json();
+    } catch (_) {}
+  }
+
+  // 3) JSONP fallback
   if (!data) {
     data = await loadJSONP(url);
   }
@@ -3374,11 +3399,28 @@ async function gasGetHttp(gasUrl, params) {
 }
 
 async function gasPostHttp(gasUrl, bodyObj) {
-  const cleanUrl = String(gasUrl || '').trim();
+  const cleanUrl = String(gasUrl || window.SNJ.DEFAULT_GAS_URL || '').trim();
   if (!cleanUrl) throw new Error('未設定 GAS 網址');
-  // Use text/plain to avoid CORS preflight with Google Apps Script doPost
+
+  // 1) Try Vercel same-origin /api/gas proxy first when hosted
+  if (canTryVercelProxy(cleanUrl)) {
+    try {
+      const proxyRes = await fetch('/api/gas', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(bodyObj)
+      });
+      if (proxyRes.ok) {
+        const parsed = await proxyRes.json();
+        if (parsed && parsed.status) return parsed;
+      }
+    } catch (_) {}
+  }
+
+  // 2) Direct POST using text/plain to avoid CORS preflight with Google Apps Script doPost
   const res = await fetch(cleanUrl, {
     method: 'POST',
+    redirect: 'follow',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify(bodyObj)
   });
