@@ -1,0 +1,309 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Rich midnight cosmic arcade background -->
+    <radialGradient id="bgGrad" cx="50%" cy="48%" r="72%">
+      <stop offset="0%" stop-color="#22327a"/>
+      <stop offset="46%" stop-color="#0e183d"/>
+      <stop offset="100%" stop-color="#050816"/>
+    </radialGradient>
+
+    <!-- Soft ambient multi-color studio lighting -->
+    <radialGradient id="fireAura" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#ff9900" stop-opacity="0.72"/>
+      <stop offset="40%" stop-color="#ff4500" stop-opacity="0.34"/>
+      <stop offset="72%" stop-color="#dc2626" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#dc2626" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bioAura" cx="19%" cy="54%" r="36%">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.52"/>
+      <stop offset="52%" stop-color="#10b981" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sciAura" cx="83%" cy="48%" r="36%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.56"/>
+      <stop offset="52%" stop-color="#0284c7" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Soft fading speed burst gradient -->
+    <radialGradient id="rayMask" cx="50%" cy="52%" r="52%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="62%" stop-color="#93c5fd" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Flame gradients -->
+    <linearGradient id="flameOuter" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#b91c1c"/>
+      <stop offset="35%" stop-color="#ff3b00"/>
+      <stop offset="76%" stop-color="#ff8c00"/>
+      <stop offset="100%" stop-color="#ffd000"/>
+    </linearGradient>
+    <linearGradient id="flameMid" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#ff5500"/>
+      <stop offset="48%" stop-color="#ffaa00"/>
+      <stop offset="100%" stop-color="#fff066"/>
+    </linearGradient>
+    <linearGradient id="flameCore" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#ffd000"/>
+      <stop offset="55%" stop-color="#fff4b8"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+
+    <!-- Ground/ball soft shadow -->
+    <radialGradient id="dropShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.72"/>
+      <stop offset="58%" stop-color="#000000" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 3D Basketball sphere gradient -->
+    <radialGradient id="ballGrad" cx="36%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ffd27d"/>
+      <stop offset="20%" stop-color="#ff8e1c"/>
+      <stop offset="56%" stop-color="#ea580c"/>
+      <stop offset="85%" stop-color="#b32d06"/>
+      <stop offset="100%" stop-color="#5c1403"/>
+    </radialGradient>
+
+    <!-- Glossy 3D specular highlight -->
+    <radialGradient id="ballSpec" cx="42%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.52"/>
+      <stop offset="48%" stop-color="#ffebb8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Subtle colored bounce light inside ball edges -->
+    <radialGradient id="ballGreenBounce" cx="8%" cy="62%" r="42%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ballCyanBounce" cx="92%" cy="58%" r="42%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- DNA gradients -->
+    <linearGradient id="dnaGreen1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d1fae5"/>
+      <stop offset="40%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="dnaGreen2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+
+    <!-- Electric Cyan Bolt & Orbit -->
+    <linearGradient id="cyanBolt" x1="25%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="28%" stop-color="#7dd3fc"/>
+      <stop offset="68%" stop-color="#00d8ff"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="orbitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a5f3fc" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#00e5ff" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.3"/>
+    </linearGradient>
+
+    <clipPath id="ballClip">
+      <circle cx="512" cy="576" r="258"/>
+    </clipPath>
+  </defs>
+
+  <!-- 1. Full-bleed opaque cosmic background (no rounded corners; iOS masks automatically) -->
+  <rect width="1024" height="1024" fill="url(#bgGrad)"/>
+
+  <!-- Soft fading arcade burst wedges -->
+  <g fill="url(#rayMask)">
+    <polygon points="512,550 220,0 320,0"/>
+    <polygon points="512,550 704,0 804,0"/>
+    <polygon points="512,550 1024,180 1024,290"/>
+    <polygon points="512,550 1024,680 1024,790"/>
+    <polygon points="512,550 0,180 0,290"/>
+    <polygon points="512,550 0,680 0,790"/>
+    <polygon points="512,550 240,1024 350,1024"/>
+    <polygon points="512,550 674,1024 784,1024"/>
+  </g>
+
+  <!-- Subtle glowing court half-circle at bottom -->
+  <path d="M 110 1024 A 402 220 0 0 1 914 1024" fill="none" stroke="#ffd000" stroke-opacity="0.16" stroke-width="10"/>
+
+  <!-- 2. Ambient Studio Backlights -->
+  <rect width="1024" height="1024" fill="url(#bioAura)"/>
+  <rect width="1024" height="1024" fill="url(#sciAura)"/>
+  <rect width="1024" height="1024" fill="url(#fireAura)"/>
+
+  <!-- 3. SCIENCE ATOM ORBIT RINGS (multi-layer vector glow) -->
+  <g>
+    <ellipse cx="526" cy="566" rx="406" ry="174" transform="rotate(-26 526 566)" fill="none" stroke="#00e5ff" stroke-opacity="0.16" stroke-width="26"/>
+    <ellipse cx="526" cy="566" rx="406" ry="174" transform="rotate(-26 526 566)" fill="none" stroke="url(#orbitGrad)" stroke-width="10"/>
+    <ellipse cx="526" cy="566" rx="392" ry="152" transform="rotate(24 526 566)" fill="none" stroke="#38bdf8" stroke-opacity="0.14" stroke-width="18"/>
+    <ellipse cx="526" cy="566" rx="392" ry="152" transform="rotate(24 526 566)" fill="none" stroke="#38bdf8" stroke-opacity="0.52" stroke-width="6"/>
+  </g>
+
+  <!-- 4. BIOLOGY EMERALD DNA DOUBLE HELIX (left arc, clean rungs + multi-layer glow) -->
+  <g>
+    <!-- Soft outer emerald halo -->
+    <path d="M 244 190 C 150 265, 136 335, 212 406 C 282 472, 266 552, 174 612 C 110 656, 134 756, 250 842"
+          fill="none" stroke="#22c55e" stroke-opacity="0.22" stroke-width="44" stroke-linecap="round"/>
+    <path d="M 164 218 C 272 276, 282 356, 184 422 C 106 476, 114 562, 214 614 C 298 658, 300 748, 214 848"
+          fill="none" stroke="#10b981" stroke-opacity="0.2" stroke-width="44" stroke-linecap="round"/>
+
+    <!-- Clean inner base-pair rungs -->
+    <g stroke="#86efac" stroke-width="11" stroke-linecap="round" opacity="0.92">
+      <line x1="178" y1="264" x2="246" y2="292"/>
+      <line x1="170" y1="322" x2="246" y2="346"/>
+      <line x1="146" y1="454" x2="232" y2="468"/>
+      <line x1="140" y1="518" x2="230" y2="526"/>
+      <line x1="160" y1="646" x2="246" y2="636"/>
+      <line x1="168" y1="708" x2="262" y2="694"/>
+      <line x1="186" y1="766" x2="270" y2="754"/>
+    </g>
+
+    <!-- Main twin helix strands -->
+    <path d="M 244 190 C 150 265, 136 335, 212 406 C 282 472, 266 552, 174 612 C 110 656, 134 756, 250 842"
+          fill="none" stroke="url(#dnaGreen1)" stroke-width="22" stroke-linecap="round"/>
+    <path d="M 164 218 C 272 276, 282 356, 184 422 C 106 476, 114 562, 214 614 C 298 658, 300 748, 214 848"
+          fill="none" stroke="url(#dnaGreen2)" stroke-width="22" stroke-linecap="round"/>
+
+    <!-- Specular core highlight along strand 1 -->
+    <path d="M 244 190 C 150 265, 136 335, 212 406 C 282 472, 266 552, 174 612 C 110 656, 134 756, 250 842"
+          fill="none" stroke="#ecfdf5" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Glowing crossing nodes -->
+    <circle cx="244" cy="190" r="14" fill="#d1fae5"/>
+    <circle cx="164" cy="218" r="12" fill="#6ee7b7"/>
+    <circle cx="204" cy="408" r="13" fill="#ecfdf5"/>
+    <circle cx="198" cy="612" r="13" fill="#ecfdf5"/>
+    <circle cx="250" cy="842" r="14" fill="#a7f3d0"/>
+    <circle cx="214" cy="848" r="11" fill="#34d399"/>
+  </g>
+
+  <!-- 5. BLAZING ON-FIRE FLAME CROWN (layered soft vector glow + crisp flame tongues) -->
+  <!-- Soft outer flame glow pass -->
+  <path d="M 232 590
+           C 186 458, 224 324, 310 236
+           C 304 304, 336 328, 360 298
+           C 378 190, 448 98, 532 46
+           C 520 138, 566 184, 598 148
+           C 638 102, 662 126, 680 182
+           C 728 144, 768 214, 752 294
+           C 800 264, 834 338, 814 438
+           C 836 502, 814 594, 766 662
+           C 704 772, 616 846, 512 856
+           C 398 856, 294 748, 232 590 Z"
+        fill="#ff4500" opacity="0.22"/>
+
+  <!-- Primary vibrant flame crown -->
+  <path d="M 248 586
+           C 206 464, 238 336, 316 254
+           C 310 318, 340 342, 362 314
+           C 380 208, 446 118, 526 64
+           C 516 152, 560 196, 590 162
+           C 628 118, 650 138, 668 192
+           C 712 156, 750 222, 738 298
+           C 782 272, 814 342, 796 436
+           C 818 498, 798 588, 752 652
+           C 694 756, 612 832, 512 842
+           C 404 842, 306 740, 248 586 Z"
+        fill="url(#flameOuter)"/>
+
+  <!-- Mid golden flame layer -->
+  <path d="M 288 572
+           C 264 472, 294 374, 356 306
+           C 358 356, 390 366, 410 326
+           C 432 232, 476 170, 522 132
+           C 524 210, 566 248, 598 216
+           C 640 194, 676 254, 674 328
+           C 720 310, 756 382, 738 474
+           C 750 550, 722 628, 674 684
+           C 606 770, 422 772, 348 680
+           C 312 640, 298 608, 288 572 Z"
+        fill="url(#flameMid)"/>
+
+  <!-- Inner white-hot flame core -->
+  <path d="M 382 414
+           C 396 344, 436 270, 514 202
+           C 510 266, 552 294, 582 266
+           C 618 288, 646 342, 648 410
+           C 610 370, 560 340, 512 340
+           C 464 340, 420 368, 382 414 Z"
+        fill="url(#flameCore)" opacity="0.94"/>
+
+  <!-- 6. SOFT DROP SHADOW BEHIND BASKETBALL -->
+  <circle cx="512" cy="596" r="286" fill="url(#dropShadow)"/>
+
+  <!-- 7. 3D GLOSSY BASKETBALL CENTERPIECE -->
+  <circle cx="512" cy="576" r="258" fill="url(#ballGrad)"/>
+
+  <g clip-path="url(#ballClip)">
+    <!-- Soft lower-right ambient occlusion shadow -->
+    <circle cx="574" cy="648" r="258" fill="#3b0704" opacity="0.28"/>
+
+    <!-- Soft emerald & cyan bounce reflections inside sphere -->
+    <rect x="254" y="318" width="516" height="516" fill="url(#ballGreenBounce)"/>
+    <rect x="254" y="318" width="516" height="516" fill="url(#ballCyanBounce)"/>
+
+    <!-- Warm seam bevel highlight -->
+    <g fill="none" stroke="#ffba5a" stroke-opacity="0.42" stroke-width="21" stroke-linecap="round">
+      <path d="M 488 304 C 534 454, 540 694, 496 850"/>
+      <path d="M 244 592 C 398 526, 624 524, 782 588"/>
+      <path d="M 320 358 C 438 470, 436 692, 326 804"/>
+      <path d="M 706 352 C 594 470, 594 694, 704 806"/>
+    </g>
+
+    <!-- Primary dark basketball seams -->
+    <g fill="none" stroke="#1c0903" stroke-width="16" stroke-linecap="round">
+      <path d="M 486 302 C 532 452, 538 692, 494 848"/>
+      <path d="M 242 590 C 396 524, 622 522, 780 586"/>
+      <path d="M 318 356 C 436 468, 434 690, 324 802"/>
+      <path d="M 704 350 C 592 468, 592 692, 702 804"/>
+    </g>
+
+    <!-- Glossy 3D top-left specular sheen -->
+    <ellipse cx="430" cy="454" rx="164" ry="120" transform="rotate(-22 430 454)" fill="url(#ballSpec)"/>
+  </g>
+
+  <!-- Crisp gold-orange rim stroke on ball -->
+  <circle cx="512" cy="576" r="258" fill="none" stroke="#ffc966" stroke-opacity="0.58" stroke-width="6"/>
+
+  <!-- 8. ELECTRIC CYAN LIGHTNING BOLT (multi-layer neon glow + razor sharp fill) -->
+  <g>
+    <!-- Soft outer electric aura -->
+    <polygon points="828,214 714,458 796,458 698,742 886,432 798,432 894,214"
+             fill="none" stroke="#00e5ff" stroke-opacity="0.22" stroke-width="34" stroke-linejoin="round"/>
+    <polygon points="828,214 714,458 796,458 698,742 886,432 798,432 894,214"
+             fill="none" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="16" stroke-linejoin="round"/>
+    <!-- Crisp glowing bolt body -->
+    <polygon points="828,214 714,458 796,458 698,742 886,432 798,432 894,214"
+             fill="url(#cyanBolt)" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Glowing Electron Nodes on Orbit -->
+  <g>
+    <circle cx="848" cy="410" r="34" fill="#00e5ff" fill-opacity="0.22"/>
+    <circle cx="848" cy="410" r="16" fill="#e0f2fe"/>
+    <circle cx="678" cy="816" r="28" fill="#00e5ff" fill-opacity="0.22"/>
+    <circle cx="678" cy="816" r="13" fill="#bae6fd"/>
+  </g>
+
+  <!-- 9. FLOATING EMBERS & SPARKS -->
+  <g>
+    <circle cx="386" cy="148" r="18" fill="#ffd000" fill-opacity="0.25"/>
+    <circle cx="386" cy="148" r="10" fill="#ffd000"/>
+    <circle cx="634" cy="112" r="16" fill="#ff9e00" fill-opacity="0.25"/>
+    <circle cx="634" cy="112" r="9" fill="#ffae00"/>
+    <circle cx="464" cy="108" r="7" fill="#fff3b0"/>
+    <circle cx="290" cy="196" r="14" fill="#22c55e" fill-opacity="0.28"/>
+    <circle cx="290" cy="196" r="8" fill="#86efac"/>
+    <circle cx="774" cy="184" r="16" fill="#00e5ff" fill-opacity="0.28"/>
+    <circle cx="774" cy="184" r="9" fill="#7dd3fc"/>
+    <circle cx="854" cy="656" r="8" fill="#38bdf8"/>
+    <circle cx="152" cy="762" r="8" fill="#34d399"/>
+    <circle cx="422" cy="888" r="9" fill="#ff8c00"/>
+    <circle cx="604" cy="894" r="7" fill="#ffd000"/>
+  </g>
+</svg>
